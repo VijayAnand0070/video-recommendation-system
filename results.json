@@ -1,0 +1,39 @@
+{
+ "strength": 500,
+ "final_test": {
+  "Most popular list": {
+   "hit_rate": 0.2717372515125324,
+   "share_found": 0.06656981259584427,
+   "movies_shown": 145
+  },
+  "Similar movies (cosine)": {
+   "hit_rate": 0.3675021607605877,
+   "share_found": 0.1066087856888771,
+   "movies_shown": 998
+  },
+  "Our model (EASE)": {
+   "hit_rate": 0.4221261884183232,
+   "share_found": 0.12562860548496246,
+   "movies_shown": 927
+  }
+ },
+ "one_date_check": {
+  "Most popular list": {
+   "hit_rate": 0.634399308556612,
+   "share_found": 0.2043198198080063
+  },
+  "Similar movies (cosine)": {
+   "hit_rate": 0.6560069144338807,
+   "share_found": 0.2319086194038391
+  },
+  "Our model (EASE)": {
+   "hit_rate": 0.6974935177182369,
+   "share_found": 0.23474504053592682
+  }
+ },
+ "gain_points": [
+  15.038893690579084,
+  13.690146931719966,
+  16.335782195332754
+ ]
+}

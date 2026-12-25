@@ -1,0 +1,58 @@
+{
+ "rounds": 300,
+ "this visit": {
+  "Most popular list": {
+   "hit_rate": 0.2717372515125324,
+   "share_found": 0.06656981259584427,
+   "people": 5785
+  },
+  "Simple model (EASE)": {
+   "hit_rate": 0.4221261884183232,
+   "share_found": 0.12562860548496246,
+   "people": 5785
+  },
+  "ADVANCED: find, then rank": {
+   "hit_rate": 0.6509939498703544,
+   "share_found": 0.2548791468143463,
+   "people": 5785
+  },
+  "gain over Most popular list": [
+   37.925669835782195,
+   36.38677614520311,
+   39.44727744165946
+  ],
+  "gain over Simple model (EASE)": [
+   22.88677614520311,
+   21.469317199654277,
+   24.356093344857392
+  ]
+ },
+ "later visit": {
+  "Most popular list": {
+   "hit_rate": 0.634399308556612,
+   "share_found": 0.2043198198080063,
+   "people": 1157
+  },
+  "Simple model (EASE)": {
+   "hit_rate": 0.6974935177182369,
+   "share_found": 0.23474504053592682,
+   "people": 1157
+  },
+  "ADVANCED: find, then rank": {
+   "hit_rate": 0.7856525496974935,
+   "share_found": 0.275307297706604,
+   "people": 1157
+  },
+  "gain over Most popular list": [
+   15.12532411408816,
+   12.532411408815902,
+   17.804667242869492
+  ],
+  "gain over Simple model (EASE)": [
+   8.815903197925671,
+   6.309420916162489,
+   11.1495246326707
+  ]
+ },
+ "leak_check_passed": true
+}

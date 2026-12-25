@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Recommendation System</title>
+<meta name="claude:search" content="A project page for a movie recommender built with Python, PyTorch, LightGBM, MySQL and Flask. A one-minute captioned demo video sits at the top on deep teal, followed by test results as bars, how the two stages work, what went wrong and what is weak. Also known as a portfolio page, project demo or machine learning case study.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a1b);--ink:light-dark(#16202b,#eaf2f1);--soft:light-dark(#4a5764,#a9bdbb);--line:light-dark(#cfdcda,#28403f);--bar:light-dark(#0f5c5c,#2f8a86);--tint:light-dark(#e3f0ef,#12292a);--deep:#093436;--coral:#ff7a59}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+header,section,footer{padding:clamp(28px,4.5vw,64px) max(5vw,16px)}
+header>*,section>*,footer>*{max-width:1120px;margin-inline:auto}
+header{background:var(--deep);color:#fff;padding-top:clamp(24px,3vw,40px)}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;font-weight:800;margin-block:0 10px;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.1;font-weight:800;margin-block:0 12px;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;margin:0 0 6px}p{margin-block:0 12px}
+header p{color:#bee0dc;font-size:clamp(17px,1.8vw,20px);margin-bottom:22px}
+video{display:block;width:100%;aspect-ratio:16/9;background:#062627;border-radius:10px}
+header small{display:block;margin-top:12px;font-size:15px;color:#bee0dc}
+.lead{max-width:44em;margin-inline:auto}.lead p{color:var(--soft);max-width:44em}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:36px 56px;margin-top:28px}
+.two p{color:var(--soft);font-size:16px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:end;margin-top:14px}
+.bar b{font-size:26px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.bar i{grid-column:1/-1;height:20px;border-radius:4px;background:linear-gradient(var(--bar),var(--bar)) 0/var(--v) 100% no-repeat var(--tint)}
+.bar.us i{background-image:linear-gradient(var(--coral),var(--coral))}.bar.us{font-weight:600}
+.how{background:var(--tint)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px 48px;margin-top:24px}
+.steps strong{display:block;font-size:44px;line-height:1;font-weight:800;margin-bottom:8px}
+.steps ul{margin:0;padding-left:1.1em}.steps li{margin-bottom:6px}
+.story{background:var(--coral);color:#16202b}.story p{max-width:44em;font-size:18px;margin-inline:auto}
+.story div{max-width:1120px}.story p{margin-inline:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px 56px}
+.facts ul{margin:0;padding-left:1.1em}.facts li{margin-bottom:8px}
+footer{background:var(--deep);color:#bee0dc;font-size:15px}footer a{color:#fff}footer p:last-child{margin-bottom:0}
+</style>
+</head>
+<body>
+<header>
+<h1>Video Recommendation System</h1>
+<p>It suggests 10 movies a person is likely to enjoy, learned from 1,000,209 real ratings by 6,040 people.</p>
+<video id="demo" src="demo.mp4" poster="poster.jpg" controls playsinline preload="metadata" aria-label="One-minute demo of the recommender, with captions on screen"></video>
+<small>One-minute demo with captions and no sound. It shows the real web page, with the waiting time cut out.</small>
+</header>
+
+<section>
+<div><h2>65% of people got a movie they liked, compared with 27% for a “most popular” list</h2></div>
+<div><p style="max-width:44em">Some of each person’s ratings were hidden, and the system had to suggest 10 movies without seeing them. The bars show how many people got at least one hidden favourite, meaning a movie they rated 4 or 5.</p></div>
+<div class="two" id="tests"></div>
+</section>
+
+<section class="how">
+<h2>It finds good movies first, then ranks them</h2>
+<p style="color:var(--soft)">Checking every movie with a heavy model is slow, so a quick step narrows the choice and a careful step puts it in order.</p>
+<div class="steps">
+<div><strong>3,706</strong><h3>Rated movies</h3><p>The ratings are checked and loaded into five linked MySQL tables.</p></div>
+<div><strong>About 240</strong><h3>Found by four models</h3><ul><li>What people with the same favourites liked (ridge regression, EASE)</li><li>What people like in their next few movies</li><li>The same, but looking further ahead</li><li>A small Transformer that reads the last 150 movies in order</li></ul></div>
+<div><strong>10</strong><h3>Ranked by LightGBM</h3><p>A LambdaRank model scores each movie with 30 signals, such as the four models’ scores, genre match and how much people liked it.</p></div>
+</div>
+</section>
+
+<section class="story"><div>
+<h2>What went wrong, and the fix</h2>
+<p>The first advanced model learned only “what next in this visit”. When people came back on another day it reached 64.6%, which was worse than the simple model’s 69.7%.</p>
+<p>So later visits got their own model. It learns from each person’s own returns after a break of a day or more, and from what is popular that month. It now reaches 78.6%.</p>
+</div></section>
+
+<section>
+<div class="facts">
+<div><h2>What is weak</h2><ul><li>The data is from 2000 to 2003.</li><li>People often rated movies in the order the site listed them, which makes “this visit” easier to guess.</li><li>A new movie with no ratings can’t be suggested.</li><li>The final tests were used more than once during the work, so the scores may be slightly generous.</li></ul></div>
+<div><h2>How it is built</h2><ul><li>Python, with PyTorch for the Transformer and LightGBM for ranking</li><li>MySQL for the data, Flask for the REST API and the web page</li><li>Half of all requests take 35 ms or less when one person uses it</li><li>58 requests a second with 20 people at once and no errors, all on one laptop</li></ul></div>
+</div>
+</section>
+
+<footer>
+<p>Data: MovieLens 1M, GroupLens Research, University of Minnesota, for research and learning. F. Maxwell Harper and Joseph A. Konstan, 2015, <a href="https://doi.org/10.1145/2827872">The MovieLens Datasets: History and Context</a>.</p>
+<p>Methods: EASE (Harald Steck, 2019) and Self-Attentive Sequential Recommendation (Wang-Cheng Kang and Julian McAuley, 2018).</p>
+</footer>
+<script>
+{
+const tests=[
+ {name:"This visit",about:"The newest 10% of each person’s ratings were hidden. 5,785 people.",gain:"37.9 points better than the popular list (95% range 36.4 to 39.4).",rows:[["Most popular list",27.2],["Simple model (EASE)",42.2],["This system",65.1]]},
+ {name:"A later visit",about:"Learned before 29 December 2000, tested on what came after. 1,157 people.",gain:"15.1 points better than the popular list (95% range 12.5 to 17.8). These people have more hidden favourites, so all three scores are higher here.",rows:[["Most popular list",63.4],["Simple model (EASE)",69.7],["This system",78.6]]}];
+document.getElementById("tests").innerHTML=tests.map(t=>`<div><h3>${t.name}</h3><p>${t.about}</p>${t.rows.map(([n,v],i)=>`<div class="bar${i==2?" us":""}"><span>${n}</span><b>${v}%</b><i style="--v:${v}%"></i></div>`).join("")}<p style="margin-top:14px">${t.gain}</p></div>`).join("");
+}
+</script>
+</body>
+</html>

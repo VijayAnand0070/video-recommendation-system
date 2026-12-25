@@ -1,0 +1,5 @@
+data/
+work/
+model.npz
+ranker_*.txt
+__pycache__/
