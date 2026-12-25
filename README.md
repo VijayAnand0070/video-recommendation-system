@@ -5,9 +5,9 @@ It has two stages, the design used by large video sites: **find** about 240 good
 
 **65% of people got at least one hidden favourite in their 10 movies, compared with 27% for a "most popular" list.**
 
-[![Watch the one-minute demo](demo/poster.jpg)](demo/demo.mp4)
+[![Watch the one-minute demo](demo/poster.jpg)](https://vijayanand0070.github.io/video-recommendation-system/demo/)
 
-*Click the picture to watch the one-minute demo. It has captions and no sound.*
+Click the picture to watch the one-minute demo, or open the [video file](demo/demo.mp4). It has captions and no sound.
 
 Built with Python, PyTorch, LightGBM, MySQL and Flask.
 
